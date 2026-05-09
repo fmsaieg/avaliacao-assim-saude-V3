@@ -183,35 +183,21 @@ document.querySelectorAll('[data-cep]').forEach((campo) => {
 
 document.querySelectorAll('[data-salary]').forEach((campo) => {
     const aplicarMascaraSalario = () => {
-        let valor = campo.value.replace(/[^\d,]/g, '');
-        const posicaoVirgula = valor.indexOf(',');
+        const valor = somenteNumeros(campo.value).slice(0, 8);
 
-        if (posicaoVirgula !== -1) {
-            const antesVirgula = valor.slice(0, posicaoVirgula).slice(0, 6);
-            const depoisVirgula = valor.slice(posicaoVirgula + 1).replace(/,/g, '').slice(0, 2);
-            valor = `${antesVirgula},${depoisVirgula}`;
-        } else {
-            valor = valor.slice(0, 6);
+        if (valor === '') {
+            campo.value = '';
+            return;
         }
 
-        campo.value = valor;
+        const reais = (Number(valor) / 100).toLocaleString('pt-BR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        });
+
+        campo.value = `R$ ${reais}`;
     };
 
     campo.addEventListener('input', aplicarMascaraSalario);
-
-    campo.addEventListener('blur', () => {
-        aplicarMascaraSalario();
-
-        if (campo.value === '') {
-            return;
-        }
-
-        if (!campo.value.includes(',')) {
-            campo.value = `${campo.value},00`;
-            return;
-        }
-
-        const [reais, centavos = ''] = campo.value.split(',');
-        campo.value = `${reais || '0'},${centavos.padEnd(2, '0').slice(0, 2)}`;
-    });
+    aplicarMascaraSalario();
 });

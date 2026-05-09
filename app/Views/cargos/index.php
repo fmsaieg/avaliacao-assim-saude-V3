@@ -64,7 +64,7 @@ $linkNovoCargo = $pesquisou ? $voltarPesquisa . '&acao=novo' : '/?r=cargos&acao=
             </label>
             <label>
                 Salário *
-                <input type="text" name="salario" required maxlength="9" inputmode="decimal" data-salary placeholder="Ex.: 3500,00" value="<?= htmlspecialchars($cargo['salario'] !== '' ? number_format((float) $cargo['salario'], 2, ',', '') : '') ?>">
+                <input type="text" name="salario" required maxlength="13" inputmode="numeric" data-salary placeholder="Ex.: R$ 3.500,00" value="<?= htmlspecialchars($cargo['salario'] !== '' ? 'R$ ' . number_format((float) $cargo['salario'], 2, ',', '.') : '') ?>">
             </label>
             <div class="form-actions">
                 <button type="submit">Salvar</button>
@@ -97,7 +97,7 @@ $linkNovoCargo = $pesquisou ? $voltarPesquisa . '&acao=novo' : '/?r=cargos&acao=
             </label>
             <label>
                 Salário *
-                <input type="text" name="salario" required maxlength="9" inputmode="decimal" data-salary placeholder="Ex.: 3500,00" value="">
+                <input type="text" name="salario" required maxlength="13" inputmode="numeric" data-salary placeholder="Ex.: R$ 3.500,00" value="">
             </label>
             <div class="form-actions">
                 <button type="submit">Salvar</button>

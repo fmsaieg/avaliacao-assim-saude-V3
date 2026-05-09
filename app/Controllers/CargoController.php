@@ -40,11 +40,12 @@ final class CargoController extends Controller
         $id = (int) ($_POST['id'] ?? 0);
         $nome = trim($_POST['nome'] ?? '');
         $salarioInformado = trim($_POST['salario'] ?? '');
-        $salario = str_replace(['.', ','], ['', '.'], $salarioInformado);
+        $salarioNormalizado = preg_replace('/[^\d,]/', '', $salarioInformado) ?? '';
+        $salario = str_replace(',', '.', $salarioNormalizado);
 
-        $salarioInteiro = explode(',', str_replace('.', '', $salarioInformado))[0] ?? '';
+        $salarioInteiro = explode(',', $salarioNormalizado)[0] ?? '';
 
-        if ($nome === '' || strlen($nome) > 30 || strlen($salarioInteiro) > 6 || !preg_match('/^(\d{1,3}(\.\d{3})*|\d{1,6})(,\d{1,2})?$/', $salarioInformado) || !is_numeric($salario) || (float) $salario <= 0) {
+        if ($nome === '' || strlen($nome) > 30 || strlen($salarioInteiro) > 6 || !preg_match('/^\d{1,6}(,\d{1,2})?$/', $salarioNormalizado) || !is_numeric($salario) || (float) $salario <= 0) {
             $this->flash('erro', 'Informe nome com até 30 caracteres e salário válido com até 6 dígitos e 2 casas decimais.');
             $this->redirect('cargos');
         }

@@ -1,8 +1,27 @@
 # Avaliação Desenvolvedor Assim Saúde v3.0
 
-Sistema web em português para cadastro de cargos, cadastro de funcionários e relatório, desenvolvido em PHP com MVC simples, MySQL e Docker.
+Sistema web para cadastro de cargos, cadastro de funcionários e relatórios, desenvolvido em PHP com MVC simples, MySQL e Docker.
 
-## Ferramentas utilizadas
+<h2 id="visao-rapida" style="color:#60a5fa;">Visão rápida</h2>
+
+| Tecnologia | Versão | Status |
+| --- | --- | --- |
+| PHP | 8.2 | 🟪 Backend |
+| MySQL | 8.0 | 🟦 Banco |
+| Docker Compose | Atual | 🟩 Infra |
+| Arquitetura MVC | Sem framework | 🟨 Estrutura |
+
+`Legenda:` 🟪 PHP · 🟦 MySQL · 🟩 Docker · 🟨 MVC
+
+<h2 id="sumario" style="color:#60a5fa;">Sumário</h2>
+
+- [🧰 Ferramentas utilizadas](#ferramentas-utilizadas)
+- [✅ Funcionalidades](#funcionalidades)
+- [🐳 Como rodar localmente com Docker](#como-rodar-localmente-com-docker)
+- [🖥️ Como rodar sem Docker](#como-rodar-sem-docker)
+- [🗂️ Estrutura do projeto](#estrutura-do-projeto)
+
+<h2 id="ferramentas-utilizadas" style="color:#60a5fa;">Ferramentas utilizadas</h2>
 
 - PHP 8.2
 - MySQL 8.0
@@ -11,28 +30,29 @@ Sistema web em português para cadastro de cargos, cadastro de funcionários e r
 - Docker e Docker Compose
 - Arquitetura MVC sem framework
 
-## Funcionalidades
+<h2 id="funcionalidades" style="color:#60a5fa;">Funcionalidades</h2>
 
-- Tela principal com opções de Cadastro e Relatório.
-- Tela de Cadastro com escolha entre Cargo e Funcionário.
-- Cadastro de cargos com pesquisa por nome, inclusão, alteração e exclusão.
-- Cadastro de funcionários com pesquisa por nome e/ou CPF, inclusão, alteração e exclusão.
-- Campo de cargo em `select` carregado a partir dos cargos cadastrados.
-- Relatório com nome, telefone, cargo e salário dos funcionários.
-- Filtro do relatório por nome e/ou cargo.
-- Validação de CPF.
-- Bloqueio de CPF duplicado.
-- Validação de data de nascimento, exigindo idade mínima de 15 anos.
-- Autocomplete de endereço pelo CEP usando ViaCEP.
+- Tela principal com opções de Cadastro e Relatório
+- Tela de Cadastro com escolha entre Cargo e Funcionário
+- Cadastro de cargos com pesquisa por nome, inclusão, alteração e exclusão
+- Cadastro de funcionários com pesquisa por nome e/ou CPF, inclusão, alteração e exclusão
+- Campo de cargo em `select` carregado a partir dos cargos cadastrados
+- Relatório com nome, telefone, cargo e salário dos funcionários
+- Filtro do relatório por nome e/ou cargo
+- Validação de CPF
+- Bloqueio de CPF duplicado
+- Validação de data de nascimento, exigindo idade mínima de 15 anos
+- Autocomplete de endereço pelo CEP usando ViaCEP
 
-## Como rodar localmente com Docker
+<h2 id="como-rodar-localmente-com-docker" style="color:#60a5fa;">Como rodar localmente com Docker</h2>
 
-Pré-requisitos:
+> [!IMPORTANT]
+> Pré-requisitos:
+>
+> - Docker instalado
+> - Docker Compose instalado
 
-- Docker instalado
-- Docker Compose instalado
-
-Passo a passo:
+### Passo a passo
 
 1. Clone o repositório:
 
@@ -55,16 +75,17 @@ http://localhost:8080
 
 4. O banco MySQL será criado automaticamente com as tabelas necessárias, cargos iniciais e dois funcionários de exemplo.
 
-Dados de conexão do MySQL no Docker:
-
-```text
-Host local: 127.0.0.1
-Porta: 3307
-Banco: assim_saude
-Usuário: assim
-Senha: assim123
-Senha root: root123
-```
+> [!TIP]
+> Dados de conexão do MySQL no Docker:
+>
+> ```text
+> Host local: 127.0.0.1
+> Porta: 3307
+> Banco: assim_saude
+> Usuário: assim
+> Senha: assim123
+> Senha root: root123
+> ```
 
 Caso tenha rodado o projeto antes e queira recriar o banco com os dados iniciais do arquivo `database/init.sql`, execute:
 
@@ -73,15 +94,16 @@ docker compose down -v
 docker compose up -d --build
 ```
 
-## Como rodar sem Docker
+<h2 id="como-rodar-sem-docker" style="color:#60a5fa;">Como rodar sem Docker</h2>
 
-Pré-requisitos:
+> [!IMPORTANT]
+> Pré-requisitos:
+>
+> - PHP 8.2 ou superior com extensão `pdo_mysql`
+> - MySQL 8.0 ou superior
+> - Servidor local apontando para a pasta `public`
 
-- PHP 8.2 ou superior com extensão `pdo_mysql`
-- MySQL 8.0 ou superior
-- Servidor local apontando para a pasta `public`
-
-Passo a passo:
+### Passo a passo
 
 1. Crie o banco e as tabelas executando o arquivo:
 
@@ -95,7 +117,7 @@ database/init.sql
 DB_HOST=127.0.0.1
 DB_DATABASE=assim_saude
 DB_USERNAME=root
-DB_PASSWORD=sua_senha
+DB_PASSWORD=sua_senha_ou_deixe_vazio_se_o_root_nao_tiver_senha
 ```
 
 3. Rode o servidor embutido do PHP a partir da raiz do projeto:
@@ -110,7 +132,7 @@ php -S localhost:8080 -t public
 http://localhost:8080
 ```
 
-## Estrutura do projeto
+<h2 id="estrutura-do-projeto" style="color:#60a5fa;">Estrutura do projeto</h2>
 
 ```text
 app/
